@@ -1,0 +1,37 @@
+# NeptunPvp - Duelle, Partys und PvP-Kills mit echtem Tod, leerem Inventar und Map-Reset.
+#
+# Ablauf nach einem Kill (immer gleich, egal ob Duell, Party oder ueberall):
+#   1. Der Gekillte stirbt wirklich (nichts wird abgebrochen), nichts droppt.
+#   2. Das Inventar von ALLEN Beteiligten wird geleert (Killer und Gekillter).
+#   3. Nach exit-delay-seconds Sekunden werden alle zum Spawn teleportiert.
+#   4. Danach wird der Bereich (Arena) auf den gespeicherten Zustand zurueckgesetzt.
+
+# Sekunden bis zum Teleport zum Spawn
+exit-delay-seconds: 5
+
+# Gestorbene Spieler automatisch respawnen (sie schauen dann bis zum Teleport zu)
+auto-respawn: true
+
+# Wo gilt die Regel?
+scope:
+  duel: true          # /duel <Spieler>
+  party: true         # /party duel <Spieler> (Party gegen Party)
+  everywhere:
+    enabled: true     # jeder Spieler-Kill (ohne /duel) loest die gleiche Regel aus
+    # In welchen Welten? "*" = in ALLEN Welten (Vorsicht: leert dann auch auf dem SMP die Inventare!)
+    worlds:
+      - pvp
+
+invite-timeout-seconds: 60
+party-max-size: 8
+
+area:
+  # Bloecke, die pro Tick zurueckgesetzt werden (kleiner = weniger Lag, dauert laenger)
+  blocks-per-tick: 25000
+  # Maximale Groesse eines Bereichs in Bloecken
+  max-blocks: 2000000
+  # Items, Pfeile, Perlen, XP, TNT und fallende Bloecke im Bereich entfernen
+  clear-entities: true
+
+# Wird mit /pvpadmin setspawn gesetzt. Ohne Eintrag: Welt-Spawn der ersten Welt.
+spawn: {}
